@@ -21,7 +21,6 @@ namespace CouteauSuisse
         static private  void ShowMenu(bool soundState)
         {
             Console.CursorVisible = false;
-            string userChoice = null;
             Console.Clear();
             Console.SetCursorPosition(Console.WindowLeft/2, 0);
             Console.Write("Bienvenu dans le ");
