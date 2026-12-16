@@ -39,7 +39,7 @@ namespace CouteauSuisse
             Console.ResetColor();
             Console.WriteLine("N° 1 : Convertire en code morse !");
             Console.WriteLine("N° 2 : Convertir des nombres entre différentes bases (Décimal <> Binaire <> Octal) et (Décimal <> Hexadécimal)");
-            Console.WriteLine("N° 3 : Work In Progress!");
+            Console.WriteLine("N° 3 : Stéganographie");
             if (soundState)
             {
                 Console.WriteLine("N° 4 : Désactiver le son.");
@@ -68,6 +68,7 @@ namespace CouteauSuisse
             {
                 case "1": MorseCode.ShowMorseCode(MorseCode.ConvertIntoMorseCode(), soundState); break;
                 case "2": ConvertBase.ShowMenu();break;
+                case "3": Steganographie.ShowMenu(); break;
                 case "4": soundState = !soundState; Console.Clear(); break;
                 default: Validation(); break;
             }

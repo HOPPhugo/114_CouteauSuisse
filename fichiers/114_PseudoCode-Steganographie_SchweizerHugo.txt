@@ -1,0 +1,19 @@
+FONCTION Encode(visibleText, hideText){
+	string morse = ConvertIntoMorseCode(hideText);
+	string hideTextMorse = "";
+	string answer = "";
+	POUR CHAQUE lettre DANS morse
+		SWITCH de lettre
+			cas '-' égale hideTextMorse += "\u200c"
+			cas '.' égale hideTextMorse += "\u200B"
+			cas ' ' égale hideTextMorse += "\u200D"
+			cas '/' égale hideTextMorse += "\u2060"
+		FIN SWITCH
+	FIN POUR
+	int position = visibleText.Length/2
+	answer = visibleText;
+	answer.Insert(position, hideTextMorse);
+	
+	return answer;
+
+}
