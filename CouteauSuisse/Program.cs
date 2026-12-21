@@ -48,7 +48,7 @@ namespace CouteauSuisse
             Console.ForegroundColor = ConsoleColor.Blue;
             Console.WriteLine($"\t [Son : {SoundStateString(soundState)}]");
             Console.ResetColor();
-            Console.WriteLine("N° 1 : Convertire en code morse !");
+            Console.WriteLine("N° 1 : Convertir en code morse !");
             Console.WriteLine("N° 2 : Convertir des nombres entre différentes bases (Décimal <> Binaire <> Octal) et (Décimal <> Hexadécimal)");
             Console.WriteLine("N° 3 : Stéganographie");
             if (soundState)

@@ -45,7 +45,7 @@ Veuillez entrer votre choix : ");
                 else
                 {
                     Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("Une erreure à survenue lord de la stéganographie, sois vous y avez mis un charcater non pris en charge sois un problème de notre côté.");
+                    Console.WriteLine("Une erreure à survenue lord de la stéganographie, sois vous y avez mis un caractère non pris en charge sois un problème de notre côté.");
                     Console.ResetColor();
                     Console.ReadKey();
                 }

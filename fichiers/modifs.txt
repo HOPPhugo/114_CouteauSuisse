@@ -1,4 +1,4 @@
-commentaires
+commentaires check
 orthographe
 erreurs (sans rien ou pas le bon caractères)
 affichage des erreurs doit indiquer les possibilité de caractères.

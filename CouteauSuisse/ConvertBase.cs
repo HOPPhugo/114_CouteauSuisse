@@ -63,7 +63,7 @@ namespace CouteauSuisse
                     if (decimalResult == 123.123)
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Vous avez entré autre chose que un chiffre binaire !");
+                        Console.WriteLine("Vous avez entré autre chose que un chiffre binaire ! (0-9)");
                         Console.ResetColor();
                     }
                     else{
@@ -76,7 +76,7 @@ namespace CouteauSuisse
                     if (octalResult == 123.123)
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Vous avez entré autre chose que un chiffre binaire !");
+                        Console.WriteLine("Vous avez entré autre chose que un chiffre binaire ! (0 || 1)");
                         Console.ResetColor();
                     }
                     else
@@ -90,7 +90,7 @@ namespace CouteauSuisse
                     if (binaryDouble == 123.123)
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Vous avez entré autre chose que un chiffre binaire !");
+                        Console.WriteLine("Vous avez entré autre chose que un chiffre binaire ! (0 || 1)");
                         Console.ResetColor();
                     }
                     else
@@ -103,7 +103,7 @@ namespace CouteauSuisse
                     if (answer == 123.123)
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Vous avez entré autre chose que un chiffre Hexadecimal !");
+                        Console.WriteLine("Vous avez entré autre chose que un chiffre Hexadecimal ! (0-9 || A-F)");
                         Console.ResetColor();
                     }
                     else
@@ -116,7 +116,7 @@ namespace CouteauSuisse
                     if (asnwer == "123.123")
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Vous avez entré autre chose que un chiffre Decimal !");
+                        Console.WriteLine("Vous avez entré autre chose que un chiffre Decimal ! (0-9)");
                         Console.ResetColor();
                     }
                     else
@@ -145,7 +145,7 @@ namespace CouteauSuisse
             catch (FormatException) //Catch si l'entrée n'est pas un chiffre
             {
                 Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine("Ceci n'est pas un chiffre Décmial !");
+                Console.WriteLine("Ceci n'est pas un chiffre Décmial ! (0-9)");
                 Console.ResetColor();
 
             }
