@@ -1,4 +1,8 @@
-﻿using System;
+﻿///ETML 
+///Auteur : Hugo Schweizer 
+///Date : 25.11.2026 
+///Description : Programme qui permet de faire la convertion entre plusieur base numérique.
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Dynamic;
@@ -16,6 +20,9 @@ namespace CouteauSuisse
 {
     static class ConvertBase
     {
+        /// <summary>
+        /// Affiche le menu de convertions entre base numériques.
+        /// </summary>
         public static void ShowMenu()
         {
             Console.Clear();
@@ -29,9 +36,14 @@ namespace CouteauSuisse
             Console.Write("Veuillez entrer votre choix : ");
             ShowConvertor(Console.ReadLine());
         }
+
+        /// <summary>
+        /// Affiche un menu différent selon le choix utilisateur.
+        /// </summary>
+        /// <param name="userEntry">Choix de l'utilisateur.</param>
         private static void ShowConvertor(string userEntry)
         {
-            List<int> binaryResult = new List<int>();
+            List<int> binaryResult = new List<int>(); //Permet d'avoir un chiffre de 1 et zéro avec un zéro au début.
             string result = "";
             switch (userEntry)
             {
@@ -115,16 +127,22 @@ namespace CouteauSuisse
                     break;
             }
         }
+
+        /// <summary>
+        /// Convertit un chiffre décimal en binaire.
+        /// </summary>
+        /// <param name="entry">Chiffre décimal à convertir</param>
+        /// <returns>Une liste avec chaque byte du chiffre binaire.</returns>
         private static List<int> ConvertDecimalToBinary(string entry)
         {
-            bool isDigit = false;
+            bool isDigit = false; //Permet de vérifier que l'entrée est bien un chiffre et non des lettres.
             int userEntry = 0;
             try
             {
                 userEntry = int.Parse(entry);
                 isDigit = true;
             }
-            catch (FormatException)
+            catch (FormatException) //Catch si l'entrée n'est pas un chiffre
             {
                 Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine("Ceci n'est pas un chiffre Décmial !");
@@ -149,6 +167,11 @@ namespace CouteauSuisse
 
         }
 
+        /// <summary>
+        /// Converti du binaire en décimal
+        /// </summary>
+        /// <param name="entry">binaire à convertir</param>
+        /// <returns>un double du binaire converti en décimal</returns>
         private static double ConvertBinaryToDecimal(string entry)
         {
             double exposant = entry.Count() - 1;
@@ -169,11 +192,16 @@ namespace CouteauSuisse
             return decimalResult;
         }
 
+        /// <summary>
+        /// Converti le binair en octal
+        /// </summary>
+        /// <param name="entry">chiffre binair</param>
+        /// <returns>Un double du chiffre binair converti en octal</returns>
         private static double ConvertBinaryToOctal(string entry)
         {
             string resultAdd = "0";
             string myEntry = entry;
-            int zeroSupp = 3 - (myEntry.Length % 3);
+            int zeroSupp = 3 - (myEntry.Length % 3); //Permet de connaitre le nombre de zéro à ajouter 
             if (zeroSupp == 3)
                 zeroSupp = 0;
             for (int i = 0; i < zeroSupp; i++)
@@ -210,6 +238,11 @@ namespace CouteauSuisse
             
         }
 
+        /// <summary>
+        /// Converti un chiffre octal en binair.
+        /// </summary>
+        /// <param name="entry">chiffre octal à convertir</param>
+        /// <returns>Un double du chiffre octal converti en binair.</returns>
         private static double ConvertOctalToBinary(string entry)
         {
             string result = "";
@@ -241,13 +274,18 @@ namespace CouteauSuisse
 
         }
 
+        /// <summary>
+        /// Converti un chiffre hexadécimal en décimal
+        /// </summary>
+        /// <param name="entry">Chiffre hexadécimal</param>
+        /// <returns>Un double du chiffre hexadécimal converti en décimal</returns>
         private static double ConvertHexaToDecimal(string entry)
         {
             double rep = 0;
             int exposant = entry.Length - 1;
             foreach (char c in entry)
             {
-                if (char.IsLetter(c))
+                if (char.IsLetter(c)) // vérifie si c'est une lettre ou un chiffre.
                 {
                     switch (c)
                     {
@@ -263,9 +301,9 @@ namespace CouteauSuisse
                 }
                 else
                 { 
-                    if ((int)char.GetNumericValue(c) >= 10)
+                    if ((int)char.GetNumericValue(c) >= 10) //Permet d'avoir la convertion réel du string en int (sant que ça donne le code du char).
                     {
-                        return 123.123;
+                        return 123.123; //Permet d'exprimer une erreur.
                     }
                     rep += ((double)char.GetNumericValue(c)) * (Math.Pow(16, exposant));
                     exposant--;
@@ -275,17 +313,23 @@ namespace CouteauSuisse
 
         }
 
+        /// <summary>
+        /// Converti un chiffre décimal en hexadécimal
+        /// </summary>
+        /// <param name="entry">Chiffre décimal</param>
+        /// <returns>Un string du chiffre décimal converti en hexadécimal</returns>
         private static string ConvertDecimalToHexa(string entry)
         {
             string result = "";
             int value = 0;
             try
             {
-                value = int.Parse(entry); }
-            catch (FormatException)
+                value = int.Parse(entry); 
+            }
+            catch (FormatException) //Catch si une lettre est dans l'entrée du user.
             {
-                return "123.123";
-               }
+                return "123.123"; //Exprime une erreur.
+            }
             List<string> bytes = new List<string>();
             bool process = true;
             while (process)
@@ -308,7 +352,7 @@ namespace CouteauSuisse
                             default:  return "123.123";
                         }
                     }
-                        value = value / 16;
+                    value = value / 16;
                 }
                 else{
                     process = false;

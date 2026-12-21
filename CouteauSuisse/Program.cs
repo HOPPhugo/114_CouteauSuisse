@@ -1,4 +1,8 @@
-﻿using System;
+﻿///ETML 
+///Auteur : Hugo Schweizer 
+///Date : 11.11.2026 
+///Description : Programme qui permet de gérer l'interface et les choix utilisateur, ce qui ensuite lance les différent programme disponible.
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,7 +14,10 @@ namespace CouteauSuisse
     {
         static void Main(string[] args)
         {
+            //L'état du sons si il est activé ou non.
             bool soundState = false;
+
+            //Boucle du programme.
             while (true)
             {
                 Console.ForegroundColor = ConsoleColor.White;
@@ -18,6 +25,10 @@ namespace CouteauSuisse
                 ChooseOption(Console.ReadLine(), ref soundState);
             }
         }
+        /// <summary>
+        /// Affiche le menu pour choisir entre code morse, Convertion de base et steganographie.
+        /// </summary>
+        /// <param name="soundState">État du sons pour avoir ou non les bip du code morse.</param>
         static private  void ShowMenu(bool soundState)
         {
             Console.CursorVisible = false;
@@ -51,6 +62,12 @@ namespace CouteauSuisse
             Console.WriteLine("Autre ? : Quitter le ~~Couteau Suisse~~...\n");
             Console.CursorVisible=true;
         }
+
+        /// <summary>
+        /// Permet d'avoir un message personalisé selon l'état du son.
+        /// </summary>
+        /// <param name="soundState">L'état du son actuelle.</param>
+        /// <returns>Un string "Activé" si true, sinon "Désactivé"</returns>
         static private string SoundStateString(bool soundState)
         {
             if (soundState)
@@ -62,6 +79,12 @@ namespace CouteauSuisse
                 return "Désactivé";
             }
         }
+
+        /// <summary>
+        /// Permet de gérer le choix de l'utilisateur.
+        /// </summary>
+        /// <param name="userEntry">Le choix de l'utilisateur.</param>
+        /// <param name="soundState">l'état du son</param>
         static private void ChooseOption(string userEntry, ref bool soundState)
         {
             switch (userEntry)
@@ -73,6 +96,10 @@ namespace CouteauSuisse
                 default: Validation(); break;
             }
         }
+
+        /// <summary>
+        /// Affiche une validation quand le user souhaite quitter l'app.
+        /// </summary>
         static private void Validation()
         {
             Console.Clear();

@@ -1,4 +1,8 @@
-﻿using Microsoft.Win32.SafeHandles;
+﻿///ETML 
+///Auteur : Hugo Schweizer 
+///Date : 16.12.2026 
+///Description : Programme qui permet de cacher du texte dans un texte et de trouver du texte cacher dans un fichier.
+using Microsoft.Win32.SafeHandles;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -13,6 +17,10 @@ namespace CouteauSuisse
 {
     static class Steganographie
     {
+
+        /// <summary>
+        /// Affiche le menu de steganographie
+        /// </summary>
         static public void ShowMenu()
         {
             Console.Clear();
@@ -47,10 +55,10 @@ Veuillez entrer votre choix : ");
             {
                 Console.WriteLine("Text contenant un message caché : ");
                 string réponse = Decode(Console.ReadLine());
-                if (réponse == "123.123")
+                if (réponse == "123.123") //Affiche une erruer.
                 {
                     Console.ForegroundColor= ConsoleColor.Red;
-                    Console.WriteLine("Fichier introuvalbe !");
+                    Console.WriteLine("Fichier introuvable !");
                     Console.ResetColor();   
                 }
                 else
@@ -63,6 +71,14 @@ Veuillez entrer votre choix : ");
 
 
         }
+
+
+        /// <summary>
+        /// Cache du texte invisible dans un texte visible.
+        /// </summary>
+        /// <param name="visibleText">Texte qui sera affiché</param>
+        /// <param name="hideText">texte qui sera invisible et caché.</param>
+        /// <returns>Un bool de si l'encodage à fonctionné ou non.</returns>
         static bool Encode(string visibleText, string hideText)
         {
             string morse = MorseCode.ConvertToMorseCodeEntry(hideText);
@@ -84,16 +100,21 @@ Veuillez entrer votre choix : ");
                 }
             }
 
-            int position = visibleText.Length /2;
+            int position = visibleText.Length /2; //Donne la position qui est la moitié du texte.
 
             answer = visibleText;
-            answer = answer.Insert(position, hideTextMorse);
+            answer = answer.Insert(position, hideTextMorse); //Insert le texte caché à la moitié du texte visible.
             
 
-            File.WriteAllText("./stegano.txt", answer);
+            File.WriteAllText("./stegano.txt", answer); //Écrit et écrase le texte.
             return true;
         }
 
+        /// <summary>
+        /// Trouve du texte caché dans un texte et l'affiche.
+        /// </summary>
+        /// <param name="path">le chemin du fichier avec le texte caché</param>
+        /// <returns>Un string du texte caché.</returns>
         static string Decode(string path)
         {
             string text = "";

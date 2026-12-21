@@ -1,4 +1,9 @@
-﻿using System;
+﻿///ETML 
+///Auteur : Hugo Schweizer 
+///Date : 13.11.2026 
+///Description : Programme qui permet traduire du texte en code morse
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,14 +14,20 @@ namespace CouteauSuisse
 {
     static class MorseCode
     {
-
+        /// <summary>
+        /// Affiche le code morse.
+        /// </summary>
+        /// <param name="userMorseCode">Le texte de l'utilisateur qui à été traduit en code morse.</param>
+        /// <param name="soundState">L'état du son pour utiliser ou non le son</param>
         static public void ShowMorseCode(string userMorseCode, bool soundState)
         {
             Console.WriteLine("Résultat en morse : ");
             Console.ForegroundColor = ConsoleColor.Green;
             Console.CursorVisible = false;
+
+            //S'assurer que l'entrée utilisateur ne sois pas vide ou null.
             if (userMorseCode != "" || userMorseCode != null)
-            foreach (char c in userMorseCode)
+            foreach (char c in userMorseCode) //Permet de parcourire l'entrée utilisateur.
             {
                 if (c == '.')
                 {
@@ -42,10 +53,15 @@ namespace CouteauSuisse
                 }
             }
             Console.ResetColor();
-            Console.WriteLine("\n\nContinuer -->");
+            Console.WriteLine("\n\n Enter -->");
             Console.CursorVisible = true;
             Console.ReadKey();
         }
+
+        /// <summary>
+        /// Traduit un texte en code morse.
+        /// </summary>
+        /// <returns>Un string du texte traduit en code morse</returns>
         static public string ConvertIntoMorseCode()
         {
 
@@ -55,7 +71,7 @@ namespace CouteauSuisse
             Console.WriteLine("Entrez un mot ou une phrase (sans accents, lettres A-Z) (Exemple : SOS -> ... --- ... ) :");
             Console.CursorVisible = true;
             string userEntry = Console.ReadLine();
-            string userMorseCode = null;
+            string userMorseCode = null; //Permet de s'assurer du faite que la traduction s'est bien effectuée.
 
             foreach (char c in userEntry.ToUpper())
             {
@@ -106,6 +122,11 @@ namespace CouteauSuisse
             return userMorseCode;
         }
 
+        /// <summary>
+        /// Traducation d'un texte entré en code morse (version compatible avec les autres fonctions).
+        /// </summary>
+        /// <param name="userEntry">text à traduire</param>
+        /// <returns>Un string du texte traduit en code morse.</returns>
         static public string ConvertToMorseCodeEntry( string userEntry)
         {
             string userMorseCode = null;
@@ -159,7 +180,11 @@ namespace CouteauSuisse
             return userMorseCode;
         }
 
-
+        /// <summary>
+        /// Permet de traduire le code morse en texte.
+        /// </summary>
+        /// <param name="userEntry">code morse à traduire en texte.</param>
+        /// <returns>Un string du code morse traduit en texte.</returns>
         static public string ConvertMorseToEntry(string userEntry)
         {
             string userMorseCode = null;
@@ -168,7 +193,7 @@ namespace CouteauSuisse
             foreach (char c in userEntry)
             {
                 
-                if (c == ' ')
+                if (c == ' ') // S'assure que l'entrée ne sois pas juste un espace.
                 {
                     switch (userResult)
                     {
