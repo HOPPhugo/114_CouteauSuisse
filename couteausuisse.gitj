@@ -1,0 +1,119 @@
+{
+  "projectName": "CouteauSuisse",
+  "me": [
+    "HOPP_CH",
+    "HOPPhugo",
+    "Hugo Schweizer"
+  ],
+  "journalStartDate": null,
+  "columns": [
+    {
+      "label": "Date",
+      "source": "date",
+      "format": "date",
+      "field": "date"
+    },
+    {
+      "label": "Tâche",
+      "source": "name",
+      "field": "name"
+    },
+    {
+      "label": "Description",
+      "source": "description",
+      "field": "description"
+    },
+    {
+      "label": "Durée",
+      "source": "duration",
+      "format": "duration",
+      "field": "duration"
+    },
+    {
+      "label": "Statut",
+      "source": "status",
+      "format": "badge",
+      "field": "status"
+    },
+    {
+      "label": "Auteur",
+      "source": "author"
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "42f7df0b-06ca-4100-b99b-25d3ccc9c722",
+      "type": "commitless",
+      "author": "HOPP_CH,HOPPhugo,Hugo Schweizer",
+      "date": "2026-11-25T08:35:00.000Z",
+      "name": "feat(MorseCode) : La partie morse code est finie",
+      "description": "",
+      "duration": 85,
+      "status": ""
+    },
+    {
+      "id": "fdf11fdb-4cd6-453a-94eb-00c613163d19",
+      "type": "commitless",
+      "author": "HOPP_CH,HOPPhugo,Hugo Schweizer",
+      "date": "2026-11-18T14:05:00.000Z",
+      "name": "feat(morsecode) : ajout du menu pour le couteau suisse avec couleur et style ainsi que menu morse code",
+      "description": "ainsi que une partie de la traduction en morse",
+      "duration": 135,
+      "status": ""
+    },
+    {
+      "id": "0aec4da5-324c-42e2-896e-66a169189f67",
+      "type": "commitless",
+      "author": [
+        "HOPP_CH",
+        "HOPPhugo",
+        "Hugo Schweizer"
+      ],
+      "date": "2026-12-02T14:10:00.000Z",
+      "name": "feat(convert) : Ajouts de 4 fonctions de convertions ainsi que leurs fonctionement dans le menu.",
+      "description": "",
+      "duration": 135,
+      "status": ""
+    },
+    {
+      "id": "d0095f91-2951-43d8-aaac-2cf5126e2779",
+      "type": "commitpatch",
+      "sha": "6090f1df3564a79e090c1c97980f224efb32d2a6",
+      "url": "https://github.com/HOPPhugo/114_CouteauSuisse/commit/6090f1df3564a79e090c1c97980f224efb32d2a6",
+      "author": "HOPP_CH",
+      "patch": true,
+      "date": "2026-12-09T13:29:00.000Z",
+      "name": "feat(fonction de conversions des bases totalement finie et toute les erreures gérée",
+      "description": "",
+      "duration": 75,
+      "status": "Done"
+    },
+    {
+      "id": "f1502546-f915-4265-acd0-02f5a3c66c28",
+      "type": "commitless",
+      "author": [
+        "HOPP_CH",
+        "HOPPhugo",
+        "Hugo Schweizer"
+      ],
+      "date": "2026-12-09T14:30:00.000Z",
+      "name": "feat(doc) : création du pseudocode et lecture du cdc et compréhenstion",
+      "description": "",
+      "duration": 60,
+      "status": ""
+    },
+    {
+      "id": "0a1c327a-4d2a-4150-a01e-296fc7e8ac52",
+      "type": "commitpatch",
+      "sha": "a55c01942190090f1b2c0eb8f908cff937cd9680",
+      "url": "https://github.com/HOPPhugo/114_CouteauSuisse/commit/a55c01942190090f1b2c0eb8f908cff937cd9680",
+      "author": "HOPP_CH",
+      "patch": true,
+      "date": "2026-12-16T14:05:00.000Z",
+      "name": "feat(steganographie) : Ajouts de la steganographie totalement fonctionnelle",
+      "description": "",
+      "duration": 135,
+      "status": "Done"
+    }
+  ]
+}
