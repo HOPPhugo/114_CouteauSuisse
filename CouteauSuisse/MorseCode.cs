@@ -21,41 +21,51 @@ namespace CouteauSuisse
         /// <param name="soundState">L'état du son pour utiliser ou non le son</param>
         static public void ShowMorseCode(string userMorseCode, bool soundState)
         {
-            Console.WriteLine("Résultat en morse : ");
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.CursorVisible = false;
 
-            //S'assurer que l'entrée utilisateur ne sois pas vide ou null.
-            if (userMorseCode != "" || userMorseCode != null)
-            foreach (char c in userMorseCode) //Permet de parcourire l'entrée utilisateur.
+            if (userMorseCode == "" || userMorseCode == null || userMorseCode == " ")
             {
-                if (c == '.')
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("L'entrée est vide !");
+                Console.ResetColor();
+            }
+            else
+            {
+                Console.WriteLine("Résultat en morse : ");
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.CursorVisible = false;
+
+                //S'assurer que l'entrée utilisateur ne sois pas vide ou null.
+                foreach (char c in userMorseCode) //Permet de parcourire l'entrée utilisateur.
                 {
-                    Console.Write(c);
-                    if (soundState)
-                    Console.Beep(800, 300);
-                    Thread.Sleep(200);
-                }
-                else if (c == '-')
-                {
-                    Console.Write(c);
-                    if(soundState)
-                    Console.Beep(800, 750);
-                }
-                else if (c == '/')
-                {
-                    Console.Write(c);
-                    Thread.Sleep(700);
-                }
-                else
-                {
-                    Console.Write(c);
+                    if (c == '.')
+                    {
+                        Console.Write(c);
+                        if (soundState)
+                            Console.Beep(800, 300);
+                        Thread.Sleep(200);
+                    }
+                    else if (c == '-')
+                    {
+                        Console.Write(c);
+                        if (soundState)
+                            Console.Beep(800, 750);
+                    }
+                    else if (c == '/')
+                    {
+                        Console.Write(c);
+                        Thread.Sleep(700);
+                    }
+                    else
+                    {
+                        Console.Write(c);
+                    }
                 }
             }
             Console.ResetColor();
             Console.WriteLine("\n\n Enter -->");
             Console.CursorVisible = true;
             Console.ReadKey();
+
         }
 
         /// <summary>

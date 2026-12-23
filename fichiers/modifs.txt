@@ -1,5 +1,1 @@
-commentaires check
-orthographe
-erreurs (sans rien ou pas le bon caractères)
-affichage des erreurs doit indiquer les possibilité de caractères.
-permettre l'utilisateur de voir les réponses.
+il faut que la steganographie prenne dans docuement et entregistre dans docuement.

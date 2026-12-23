@@ -40,7 +40,7 @@ Veuillez entrer votre choix : ");
                 string textHideUser = Console.ReadLine();
                 if (Encode(textVisibleUser, textHideUser))
                 {
-                    Console.WriteLine("Le texte avec stéganographie a été sauvegardé dans le fichier stegano.txt ");
+                    Console.WriteLine("Le texte avec stéganographie a été sauvegardé dans le fichier Documents/stegano.txt ");
                 }
                 else
                 {
@@ -53,12 +53,14 @@ Veuillez entrer votre choix : ");
             }
             else if (choice == "2")
             {
-                Console.WriteLine("Text contenant un message caché : ");
-                string réponse = Decode(Console.ReadLine());
+                //Permet de récupérer le chemin d'accès local de Documents
+                string path = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+                Console.WriteLine($"Nous cherchons dans {path} le fichier \"stegano.txt\"");
+                string réponse = Decode();
                 if (réponse == "123.123") //Affiche une erruer.
                 {
                     Console.ForegroundColor= ConsoleColor.Red;
-                    Console.WriteLine("Fichier introuvable !");
+                    Console.WriteLine($"Il n'y a pas de fichier dans {path}");
                     Console.ResetColor();   
                 }
                 else
@@ -104,9 +106,11 @@ Veuillez entrer votre choix : ");
 
             answer = visibleText;
             answer = answer.Insert(position, hideTextMorse); //Insert le texte caché à la moitié du texte visible.
-            
 
-            File.WriteAllText("./stegano.txt", answer); //Écrit et écrase le texte.
+            //Permet de récupérer le chemin d'accès local de Documents
+            string path = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+
+            File.WriteAllText(path + "\\stegano.txt", answer); //Écrit et écrase le texte.
             return true;
         }
 
@@ -115,8 +119,10 @@ Veuillez entrer votre choix : ");
         /// </summary>
         /// <param name="path">le chemin du fichier avec le texte caché</param>
         /// <returns>Un string du texte caché.</returns>
-        static string Decode(string path)
+        static string Decode()
         {
+            //Permet de récupérer le chemin d'accès local de Documents
+            string path = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) + "\\stegano.txt";
             string text = "";
             try {
                 text = File.ReadAllText(path); 
